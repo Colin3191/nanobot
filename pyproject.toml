@@ -109,6 +109,23 @@ dev = [
 [project.scripts]
 nanobot = "nanobot.cli.commands:app"
 
+[project.entry-points."nanobot.tools"]
+read_file = "nanobot.agent.tools.filesystem:ReadFileTool"
+write_file = "nanobot.agent.tools.filesystem:WriteFileTool"
+edit_file = "nanobot.agent.tools.filesystem:EditFileTool"
+list_dir = "nanobot.agent.tools.filesystem:ListDirTool"
+glob = "nanobot.agent.tools.search:GlobTool"
+grep = "nanobot.agent.tools.search:GrepTool"
+exec = "nanobot.agent.tools.shell:ExecTool"
+web_search = "nanobot.agent.tools.web:WebSearchTool"
+web_fetch = "nanobot.agent.tools.web:WebFetchTool"
+image_generation = "nanobot.agent.tools.image_generation:ImageGenerationTool"
+message = "nanobot.agent.tools.message:MessageTool"
+spawn = "nanobot.agent.tools.spawn:SpawnTool"
+cron = "nanobot.agent.tools.cron:CronTool"
+ask_user = "nanobot.agent.tools.ask:AskUserTool"
+notebook_edit = "nanobot.agent.tools.notebook:NotebookEditTool"
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

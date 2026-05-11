@@ -6,6 +6,7 @@ import pytest
 from nanobot.agent.loop import AgentLoop
 from nanobot.bus.queue import MessageBus
 from nanobot.providers.base import LLMResponse, ToolCallRequest
+from nanobot.agent.tools.context import RequestContext
 
 
 class _ContextRecordingTool:
@@ -15,18 +16,12 @@ class _ContextRecordingTool:
     def __init__(self) -> None:
         self.contexts: list[dict] = []
 
-    def set_context(
-        self,
-        channel: str,
-        chat_id: str,
-        metadata: dict | None = None,
-        session_key: str | None = None,
-    ) -> None:
+    def set_context(self, ctx: RequestContext) -> None:
         self.contexts.append({
-            "channel": channel,
-            "chat_id": chat_id,
-            "metadata": metadata,
-            "session_key": session_key,
+            "channel": ctx.channel,
+            "chat_id": ctx.chat_id,
+            "metadata": ctx.metadata,
+            "session_key": ctx.session_key,
         })
 
     async def execute(self, **_kwargs) -> str:
